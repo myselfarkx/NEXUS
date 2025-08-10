@@ -1,0 +1,143 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f2027;
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+
+/* Chatbot Styling */
+#chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #00ffff;
+  color: black;
+  border-radius: 50%;
+  padding: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 0 10px cyan;
+}
+
+#chat-container {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 320px;
+  background: #1a1a1a;
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 15px #00ffff;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+#chat-container.hidden {
+  display: none;
+}
+
+.chat-header {
+  background: #00ffff;
+  color: black;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  max-height: 250px;
+}
+
+.chat-input-area {
+  display: flex;
+  background: #222;
+  padding: 10px;
+}
+
+#user-input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+.chat-input-area button {
+  margin-left: 10px;
+  background: #00ffff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.user-msg, .bot-msg {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  max-width: 90%;
+  line-height: 1.4;
+}
+
+.user-msg {
+  background: #444;
+  align-self: flex-end;
+}
+
+.bot-msg {
+  background: #00ffff;
+  color: black;
+  align-self: flex-start;
+}
+
+.chat-header {
+  background: #00ffff;
+  color: black;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 18px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.chat-footer {
+  display: flex;
+  padding: 10px;
+  background: #222;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+#user-input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 15px;
+  margin-left: 10px;
+  background: #00ffff;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+

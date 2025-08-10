@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Science Feed - Nexus</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="science-feed-body">
+  <div class="science-feed-container">
+    <h1 class="feed-title">🔬 Science Feed</h1>
+
+    <!-- Post Form -->
+    <form id="feedForm" class="science-post-form">
+      <input type="text" id="postTitle" placeholder="Title" required />
+      <textarea id="postContent" rows="4" placeholder="Write your science update..." required></textarea>
+      <button type="submit">Post</button>
+    </form>
+
+    <hr class="divider"/>
+
+    <!-- Posts Display -->
+    <div id="feedPosts" class="feed-posts"></div>
+  </div>
+
+  <script>
+    const feedForm = document.getElementById('feedForm');
+    const postTitle = document.getElementById('postTitle');
+    const postContent = document.getElementById('postContent');
+    const feedPosts = document.getElementById('feedPosts');
+
+    // Load existing posts
+    const loadPosts = () => {
+      const posts = JSON.parse(localStorage.getItem("nexusScienceFeed")) || [];
+      feedPosts.innerHTML = posts.reverse().map(post => `
+        <div class="feed-post">
+          <h3>${post.title}</h3>
+          <p>${post.content}</p>
+          <span class="timestamp">${new Date(post.timestamp).toLocaleString()}</span>
+        </div>
+      `).join('');
+    };
+
+    feedForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const newPost = {
+        title: postTitle.value.trim(),
+        content: postContent.value.trim(),
+        timestamp: Date.now()
+      };
+
+      if (!newPost.title || !newPost.content) return;
+
+      const posts = JSON.parse(localStorage.getItem("nexusScienceFeed")) || [];
+      posts.push(newPost);
+      localStorage.setItem("nexusScienceFeed", JSON.stringify(posts));
+
+      postTitle.value = "";
+      postContent.value = "";
+      loadPosts();
+    });
+
+    loadPosts();
+  </script>
+
+    <!-- Particles + Script -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+  <script src="js/particle-config.js"></script>
+</body>
+</html>

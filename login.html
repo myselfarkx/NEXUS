@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS | Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="tsparticles"></div>
+
+  <main class="login-container">
+    <h2 class="login-title">Login to NEXUS</h2>
+    <form class="login-form"
+    id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email ID" required />
+<input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit" class="btn">Login</button>
+      <div class="extra-links"></div>
+      <p> Don't have an account?
+        <a href="register.html"> Register here</a></p>
+      </p>
+        <a href="#">Forgot Password?</a> |
+        <a href="#">Sign Up</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+  <script src="js/particle-config.js"></script>
+ <script>
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const inputEmail = document.getElementById("loginEmail").value;
+    const inputPass = document.getElementById("loginPassword").value;
+
+    const storedUser = JSON.parse(localStorage.getItem("nexusUser"));
+
+    if (!storedUser) {
+      alert("No user found. Please register first.");
+      return;
+    }
+
+    if (inputEmail === storedUser.email && inputPass === storedUser.password) {
+      alert("Login successful!");
+      localStorage.setItem("nexusLoggedIn", "true");
+      window.location.href = "dashboard.html";
+    } else {
+      alert("Incorrect email or password.");
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS | Register</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Particles Background -->
+  <div id="tsparticles"></div>
+
+  <!-- Register Form Container -->
+  <main class="login-container">
+    <h2 class="login-title">Sign Up to NEXUS</h2>
+    <form class="login-form"
+      id="signupForm">
+      <input type="text" id="signupName" placeholder="Full Name" required />
+  <input type="email" id="signupEmail" placeholder="Email ID" required />
+  <input type="password" id="signupPass" placeholder="Create Password" required />
+  <input type="password" id="confirmPass" placeholder="Confirm Password" required />
+  <button type="submit" class="btn">Sign Up</button>
+  <div class="extra-links">
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+</form>
+  </main>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+  <script src="js/particle-config.js"></script>
+  <script>
+  document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("signupName").value;
+    const email = document.getElementById("signupEmail").value;
+    const pass = document.getElementById("signupPass").value;
+    const confirm = document.getElementById("confirmPass").value;
+
+    if (pass !== confirm) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    const userData = {
+      name: name,
+      email: email,
+      password: pass
+    };
+
+    localStorage.setItem("nexusUser", JSON.stringify(userData));
+    alert("Signup successful! Please login.");
+    window.location.href = "login.html";
+  });
+</script>
+</body>
+</html>

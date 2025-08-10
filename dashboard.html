@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXUS | Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="tsparticles"></div>
+  <!-- Top Navigation Bar -->
+<nav class="top-nav">
+  <ul>
+    <li><a href="dashboard.html">Home</a></li>
+    <li><a href="myprofile.html">My Profile</a></li>
+    <li><a href="activity.html">Activity</a></li>
+    <li><a href="sciencefeed.html">Science Feed</a></li>
+    <li><a href="newproject.html">Start New Project</a></li>
+    <li><a href="Study Room.html">Study Room</a></li>
+    <li><a href="index.html">Logout</a></li>
+    <li><a href="news.html">News</a></li>
+  </ul>
+</nav>
+  <div class="app-container"
+  id="appContainer">
+
+  <!-- Hamburger Menu -->
+  <div class="hamburger" id="hamburger">&#9776;</div>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>NEXUS</h2>
+      <button class="close-btn" id="closeSidebar">&larr;</button>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#">My Experiments</a></li>
+      <li><a href="#">Achievements</a></li> 
+    </ul>
+    <button class="logout-btn">Logout</button>
+  </nav>
+
+  <!-- Mini Profile Icon -->
+  <div class="profile-toggle" id="profileToggle">
+    <img src="https://i.imgur.com/8Km9tLL.png" alt="Profile Icon" />
+  </div>
+
+  <!-- Mini Profile Card -->
+  <div class="mini-profile-card" id="miniProfileCard">
+    <img src="https://i.imgur.com/8Km9tLL.png" alt="User Avatar" />
+    <div>
+      <p id="profileName">Aditya Roy</p>
+      <p id="profileEmail">aditya@example.com</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+   <div class="dashboard-flex"></div>
+  <main class="dashboard-main" id="dashboardMain">
+    <h1 class="dashboard-heading">Welcome to NEXUS, <span id="username">Aditya Roy</span></h1>
+  </main>
+  </div> <!-- End of app-container -->
+
+<!-- Remaining HTML structure remains unchanged -->
+
+
+ <div class="dashboard-section" id="project-overview">
+  <h2 class="section-title">Project Overview</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <h3>AI Chatbot</h3>
+      <p class="status running">Status: Running</p>
+      <div class="progress-bar"><div style="width: 60%;"></div></div>
+    </div>
+
+    <div class="project-card">    
+      <h3>Quantum Engine</h3>
+      <p class="status completed">Status: Completed</p>
+      <div class="progress-bar"><div style="width: 100%;"></div></div>
+    </div>
+
+    <div class="project-card">
+      <h3>Space Rover Code</h3>
+      <p class="status pending">Status: Pending</p>
+      <div class="progress-bar"><div style="width: 25%;"></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="quick-stats">
+  <h2>Quick Stats</h2>
+</section>
+  <div class="stats-grid">
+   <div class="stat-card">
+  <h3>Total Projects</h3>
+  <p id="totalProjects">0</p>
+</div>
+
+<div class="stat-card">
+  <h3>AI Models</h3>
+  <p id="totalModels">0</p>
+</div>
+
+<a href="Experiments.html" class="stat-card">
+  <h3>Experiments</h3>
+  <p id="totalExperiments">0</p>
+</a>
+    <div class="stat-card">
+      <h3>Club Members</h3>
+      <p>37</p>
+    </div>
+  <section class="project-list-container">
+  <h2 class="section-title">Ongoing Projects</h2>
+  <div class="ongoing-projects" id="projectList"></div>
+</section>
+
+  <!-- Particles + Script -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+  <script src="js/particle-config.js"></script>
+
+  <!-- Sidebar + Profile Toggle Script -->
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const hamburger = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('closeSidebar');
+  const profileToggle = document.getElementById('profileToggle');
+  const miniProfileCard = document.getElementById('miniProfileCard');
+  const appContainer = document.getElementById('appContainer'); // NEW
+
+  // Open sidebar and add class to container
+  hamburger.addEventListener('click', () => {
+    sidebar.classList.add('active');
+    appContainer.classList.add('sidebar-active'); // NEW
+  });
+
+  // Close sidebar and remove class
+  closeBtn.addEventListener('click', () => {
+    sidebar.classList.remove('active');
+    appContainer.classList.remove('sidebar-active'); // NEW
+  });
+
+  // Toggle profile card
+  profileToggle.addEventListener('click', () => {
+    miniProfileCard.classList.toggle('active');
+  });
+
+  // Set user data
+  const user = JSON.parse(localStorage.getItem("nexusUser"));
+  if (user) {
+    document.getElementById("username").textContent = user.name;
+    document.getElementById("profileName").textContent = user.name;
+    document.getElementById("profileEmail").textContent = user.email;
+  }
+</script>
+<script>
+  const projectList = document.getElementById("projectList");
+  const projects = JSON.parse(localStorage.getItem("nexusProjects")) || [];
+
+  if (projects.length === 0) {
+    projectList.innerHTML = "<p class='no-projects'>No ongoing projects yet.</p>";
+  } else {
+    projectList.innerHTML = projects.map(p => {
+      let progress = p.status === "Completed" ? 100 : p.status === "Running" ? 60 : 25;
+
+      return `
+        <div class="project-card">
+          <h3>${p.name}</h3>
+          <p><strong>Type:</strong> ${p.type}</p>
+          <p><strong>Status:</strong> ${p.status}</p>
+          <p>${p.desc}</p>
+          <div class="progress-bar">
+            <div style="width: ${progress}%; height: 8px; background-color: #00f2ff; border-radius: 4px;"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+</script>
+
+<!-- Chat Toggle Button -->
+<div id="chat-toggle" onclick="toggleChat()">
+  💬
+</div>
+
+<!-- Link JavaScript -->
+<script src="chat.js"></script>
+
+</body>
+<script>
+  const projectsData = JSON.parse(localStorage.getItem("nexusProjects")) || [];
+
+  // Total Projects 
+  document.getElementById("totalProjects").textContent = projectsData.length;
+
+  // You can separate AI Models like this:
+  const aiModels = projectsData.filter(p => p.type === "AI");
+  document.getElementById("totalModels").textContent = aiModels.length;
+
+  // For Experiments (you can treat it same as total, or tag them separately)
+  const experiments = projectsData.filter(p => p.type !== "AI"); // or however you define
+  document.getElementById("totalExperiments").textContent = experiments.length;
+</script>
+
+</html>

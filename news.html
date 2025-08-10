@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Science Club Feed | NEXUS</title>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      background: #0d0d0d;
+      overflow: hidden;
+      position: relative;
+    }
+    #tsparticles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    h1 {
+      color: cyan;
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .news-card {
+      background: rgba(0, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: left;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px #00ffff88;
+    } 
+    .news-title {
+      font-size: 1.4em;
+      color: #00eaff;
+      margin-bottom: 10px;
+    }
+    .news-desc {
+      font-size: 1em;
+      margin-bottom: 8px;
+      color: #ddd;
+    }
+    .news-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="tsparticles"></div>
+  <div class="container">
+    <h1>Daily Science Updates</h1>
+    <div id="newsList" class="news-list">
+      <!-- News cards inserted here -->
+    </div>
+  </div>
+
+  <script>
+    tsParticles.load("tsparticles", {
+      fullScreen: { enable: true, zIndex: 0 },
+      background: { color: "#0d0d0d" },
+      particles: {
+        number: { value: 60, density: { enable: true, area: 800 } },
+        color: { value: "#00ffff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5 },
+        size: { value: 3, random: true },
+        links: { enable: true, color: "#00ffff", distance: 150, opacity: 0.3, width: 1 },
+        move: { enable: true, speed: 1 }
+      },
+      interactivity: {
+        events: { onHover: { enable: true, mode: "repulse" }, resize: true },
+        modes: { repulse: { distance: 100, duration: 0.4 } }
+      },
+      detectRetina: true
+    });
+
+    const scienceNews = [
+      {
+        title: "Scientists Discover Water Ice on Lunar Surface",
+        desc: "New lunar orbiter data confirms ice in permanently shadowed regions.",
+        link: "https://example.com/mars-ice"
+      },
+      {
+        title: "Breakthrough in Plastic-Eating Enzymes",
+        desc: "Engineered enzymes now degrade PET plastics in hours instead of years.",
+        link: "https://example.com/enzyme-plastic"
+      },
+      {
+        title: "AI System Predicts Earthquakes with 90% Accuracy",
+        desc: "Student-built AI model is showing promising early results.",
+        link: "https://example.com/ai-earthquake"
+      },
+      {
+        title: "New Species of Bioluminescent Fish Found",
+        desc: "Scientists find deep sea fish glowing in violet light.",
+        link: "https://example.com/bioluminescent"
+      },
+      {
+        title: "Graphene Solar Panels Reach 40% Efficiency",
+        desc: "Lab prototype outperforms traditional silicon cells in flexibility.",
+        link: "https://example.com/graphene-solar"
+      }
+    ];
+
+    function refreshNews() {
+      const shuffled = scienceNews.sort(() => 0.5 - Math.random()).slice(0, 3);
+      const html = shuffled.map(n => `
+        <div class="news-card">
+          <div class="news-title">${n.title}</div>
+          <div class="news-desc">${n.desc}</div>
+          <a class="news-link" href="${n.link}" target="_blank">Read More</a>
+        </div>
+      `).join('');
+      document.getElementById("newsList").innerHTML = html;
+    }
+
+    refreshNews();
+    setInterval(refreshNews, 30 * 60 * 1000); // refresh every 30 min
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lab Experiments | NEXUS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Roboto&display=swap" rel="stylesheet">
+</head>
+<body class="lab-body">
+  <div class="lab-container">
+    <h1 class="lab-title">🧪 NEXUS Lab Experiments</h1>
+
+    <!-- Add New Experiment Form -->
+    <form id="experimentForm" class="experiment-form">
+      <input type="text" id="expName" placeholder="🔬 Experiment Name" required />
+      <textarea id="expDetails" rows="4" placeholder="🧫 Write your experiment details here..." required></textarea>
+      <button type="submit">➕ Add Experiment</button>
+    </form>
+
+    <hr class="divider"/>
+
+    <!-- Display Experiment List -->
+    <div id="experimentsList" class="experiment-list"></div>
+  </div>
+
+  <script>
+    const expForm = document.getElementById('experimentForm');
+    const expName = document.getElementById('expName');
+    const expDetails = document.getElementById('expDetails');
+    const experimentsList = document.getElementById('experimentsList');
+
+    const loadExperiments = () => {
+      const experiments = JSON.parse(localStorage.getItem("nexusLabExperiments")) || [];
+      experimentsList.innerHTML = experiments.reverse().map(exp => `
+        <div class="experiment-card">
+          <h3>${exp.name}</h3>
+          <p>${exp.details}</p>
+          <span class="timestamp">📅 ${new Date(exp.timestamp).toLocaleString()}</span>
+        </div>
+      `).join('');
+    };
+
+    expForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const newExperiment = {
+        name: expName.value.trim(),
+        details: expDetails.value.trim(),
+        timestamp: Date.now()
+      };
+
+      if (!newExperiment.name || !newExperiment.details) return;
+
+      const experiments = JSON.parse(localStorage.getItem("nexusLabExperiments")) || [];
+      experiments.push(newExperiment);
+      localStorage.setItem("nexusLabExperiments", JSON.stringify(experiments));
+
+      expName.value = "";
+      expDetails.value = "";
+      loadExperiments();
+    });
+
+    loadExperiments();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1341 @@
+/* Full-screen body with dark background */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  position: relative;
+  z-index: 0;
+  background-color: #000000;
+  font-family: 'Orbitron', sans-serif;
+  color: #ffffff;
+  text-align: center;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+/* tsParticles background */
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Send it to the back */
+}
+
+/* Header area */
+.logo-area {
+  padding: 30px 0 10px;
+}
+
+.nexus-logo {
+  font-size: 48px;
+  color: #00ffff;
+  margin: 0;
+  text-shadow: 0 0 15px #00ffffaa;
+}
+
+.full-form {
+  font-size: 16px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Main content */
+.main-content {
+  margin-top: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-text {
+  font-size: 36px;
+  color: #00ffff;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px #00ffff99;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #00ffff;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 0 15px #00ffff80;
+}
+
+.btn:hover {
+  background-color: #00cccc;
+}
+
+/* Floating Action Button */
+.floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #00ffff;
+  color: #000;
+  border-radius: 50%;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px #00ffffa1;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  z-index: 1000;
+}
+
+/* Adjusted positioning for each floating button */
+.help-btn {
+  right: 100px; /* Push this button slightly left */
+}
+
+.login-float {
+  right: 30px; /* Keep the default button on the right */
+}
+
+.floating-btn:hover {
+  background-color: #00cccc;
+  transform: scale(1.1) rotate(10deg);
+}
+
+/* Login Page Styling */
+.login-container {
+  position: relative;
+  z-index: 1;
+  margin-top: 120px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00ffff80;
+}
+
+.login-title {
+  font-size: 28px;
+  color: #00ffff;
+  margin-bottom: 20px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  color: #fff;
+  font-size: 16px;
+}
+
+.login-form .btn {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.login-form input::placeholder {
+  color: #666;
+}
+
+.extra-links {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.extra-links a {
+  color: #00ffff;
+  text-decoration: none;
+}
+
+.extra-links a:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard Styling */
+.dashboard-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 100px auto;
+  text-align: center;
+  color: #00ffff;
+  padding: 40px;
+}
+
+.dashboard-title {
+  font-size: 36px;
+  text-shadow: 0 0 10px #00ffffaa;
+}
+
+.nexus-highlight {
+  color: #ffffff;
+  text-shadow: 0 0 12px #00ffff;
+}
+
+.dashboard-subtitle {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #ccc;
+}
+
+/* Feature Grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.feature-card {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px #00ffff66;
+  color: #fff;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00ffffaa;
+}
+
+/* Logout Button */
+.logout-btn {
+  margin-top: 50px;
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #00ffff;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 0 15px #00ffff80;
+}
+
+.logout-btn:hover {
+  background-color: #00cccc;
+}
+
+@media screen and (max-width: 600px) {
+  .nexus-logo {
+    font-size: 32px;
+  }
+
+  .welcome-text {
+    font-size: 24px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}
+
+.profile-section {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.profile-pic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(135deg, #0d0d0d, #1a1a2e);
+  color: white;
+  display: flex;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100%;
+  background-color: #111;
+  padding: 1rem;
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar-title {
+  font-size: 24px;
+  color: #00ffe0;
+  margin-bottom: 20px;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-links li {
+  margin: 15px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-links li:hover {
+  color: #00ffe0;
+  transform: translateX(5px);
+}
+
+.logout-btn {
+  margin-top: 30px;
+  padding: 8px 16px;
+  background: #ff3c3c;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #e60000;
+}
+
+.dashboard-main {
+  padding: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#welcomeUser {
+  font-size: 32px;
+  color: #00ffe0;
+}
+
+.profile-section {
+  position: relative;
+}
+
+.profile-pic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #00ffe0;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.07);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #00ffe0;
+}
+
+/* ========== ADDED TO FIX FULL-PAGE CENTERING FOR HOME PAGE ========== */
+
+/* Full page vertical + horizontal centering */
+body.home-page {
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Wrapper for center alignment */
+.home-wrapper {
+  text-align: center;
+  z-index: 1;
+}
+
+/* Header and welcome in home-wrapper */
+.home-wrapper .logo-area {
+  margin-bottom: 20px;
+}
+
+.home-wrapper .nexus-logo {
+  font-size: 3rem;
+  margin: 0;
+}
+
+.home-wrapper .full-form {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.home-wrapper .main-content .welcome-text {
+  font-size: 1.5rem;
+  margin: 20px 0;
+}
+
+.home-wrapper .buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.home-wrapper .buttons .btn {
+  padding: 10px 20px;
+  background-color: #00ffe7;
+  color: black;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.home-wrapper .buttons .btn:hover {
+  background-color: #00ccbb;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 250px;
+  height: 100vh;
+  background-color: #0a0a0a;
+  padding: 20px;
+  box-shadow: 3px 0 10px rgba(0,0,0,0.6);
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.sidebar-header h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffe7;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #00ffe7;
+  cursor: pointer;
+  position: relative;
+  z-index: 1200;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-menu li {
+  margin-bottom: 15px;
+}
+
+.sidebar-menu li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.sidebar-menu li a:hover {
+  color: #00ffe7;
+}
+
+.logout-btn {
+  margin-top: 30px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.hamburger {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 28px;
+  color: #00ffe7;
+  cursor: pointer;
+  z-index: 1001;
+  transition: opacity 0.3s ease;
+}
+
+/* ✅ Hide hamburger completely when sidebar is active */
+.sidebar-active  .hamburger {
+  display: none !important;
+}
+
+/* Dashboard Main */
+.dashboard-main {
+  margin-left: 0;
+  padding: 80px 20px 20px 20px;
+  transition: margin-left 0.3s ease;
+  width: 100%;
+  max-width: 100%;
+}
+
+.dashboard-main.sidebar-open {
+  margin-left: 250px;
+}
+
+.dashboard-heading {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.dashboard-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.dashboard-btn {
+  padding: 15px 30px;
+  background-color: #00ffe7;
+  color: black;
+  border: none;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.dashboard-btn:hover {
+  background-color: #00ccbb;
+  transform: scale(1.05);
+}
+
+.dashboard-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.welcome-section {
+  flex: 1;
+  min-width: 250px;
+}
+
+.project-overview {
+  flex: 1;
+  min-width: 300px;
+  margin-left: 20px;
+}
+
+
+@media (max-width: 768px) {
+  .dashboard-main.sidebar-open {
+    margin-left: 0;
+  }
+  
+  .sidebar {
+    width: 80%;
+  }
+}
+
+/* Mini Profile Card */
+.mini-profile-card {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: #111827ee;
+  border: 1px solid #2d3748;
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.mini-profile-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+/* Profile Icon Button */
+.profile-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1002;
+  cursor: pointer;
+}
+
+.profile-toggle img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #00ffcc;
+}
+
+/* Initially hide mini profile */
+#miniProfileCard {
+  display: none;
+}
+
+#miniProfileCard.active {
+  display: flex;
+}
+
+/* Project Progress Section */K
+.project-progress {
+  margin-top: 2rem;
+}
+
+.project {
+  margin-bottom: 1rem;
+}
+
+.project p {
+  margin: 0 0 0.25rem;
+  color: #fff;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #2d3748;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: #00ffcc;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+/* Submenu Toggle */
+.submenu ul.submenu-items {
+  display: none;
+  list-style: none;
+  padding-left: 1rem;
+}
+
+.submenu.open ul.submenu-items {
+  display: block;
+}
+
+.submenu > a {
+  cursor: pointer;
+}
+
+/* === Projects Overview Section === */
+.dashboard-section {
+  margin: 60px auto;
+  padding: 0 5%;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: #00ffe7;
+  margin-bottom: 30px;
+  font-family: 'Orbitron', sans-serif;
+  text-shadow: 0 0 10px #00ffe7;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+.project-card {
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #00ffe7;
+  border-radius: 15px;
+  padding: 20px;
+  color: white;
+  box-shadow: 0 0 10px #00ffe7;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+}
+
+.project-card h3 {
+  margin-bottom: 10px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.project-card .status {
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.status.running {
+  color: #00ffe7;
+  background-color: rgba(0, 255, 231, 0.2);
+}
+
+.status.completed {
+  color: #00ff7f;
+  background-color: rgba(0, 255, 127, 0.2);
+}
+
+.status.pending {
+  color: #ff0055;
+  background-color: rgba(255, 0, 85, 0.2);
+}
+
+.progress-bar {
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progress-bar > div {
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #00ffe7, #0077ff);
+  transition: width 0.5s ease-in-out;
+}
+
+.quick-stats {
+  margin-top: 50px;
+  color: #fff;
+  padding: 20px;
+}
+
+.quick-stats h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  font-family: 'Orbitron', sans-serif;
+  color: #72f2f2;
+  text-shadow: 0 0 5px #00f7ff;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: rgba(0, 255, 255, 0.07);
+  border: 2px solid #0ff;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-family: 'Orbitron', sans-serif;
+  color: #0ff;
+}
+
+.stat-card p {
+  font-size: 2rem;
+  color: #fff;
+  font-weight: bold;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+}
+
+.project-form-main {
+  padding: 2rem;
+  color: #fff;
+}
+
+.project-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1.5rem;
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  border: 1px solid #00ffe7;
+}
+
+.project-form label {
+  font-weight: bold;
+  color: #00ffe7;
+}
+
+.project-form input,
+.project-form select,
+.project-form textarea {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #1a1a1a;
+  color: #00ffe7;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.project-form button {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background-color: #00ffe7;
+  color: #000;
+  border: none;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.project-form button:hover {
+  background-color: #00bfa6;
+}
+
+.ongoing-projects {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-card {
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid #00ffe7;
+  padding: 1rem;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.project-card h3 {
+  margin: 0 0 0.5rem;
+  color: #00ffe7;
+}
+
+.no-projects {
+  color: #aaa;
+  font-style: italic;
+}
+
+.science-feed-body {
+  background-color: #0d1117;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.science-feed-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 1rem;
+  border: 2px solid #00ffe7;
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.feed-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #00ffe7;
+  margin-bottom: 1rem;
+}
+
+.science-post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.science-post-form input,
+.science-post-form textarea {
+  background: #10151c;
+  border: 1px solid #00ffe7;
+  color: white;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.science-post-form button {
+  background: #00ffe7;
+  color: #000;
+  border: none;
+  padding: 0.8rem;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.science-post-form button:hover {
+  background: #00c1b0;
+}
+
+.divider {
+  margin: 2rem 0;
+  border: none;
+  border-top: 2px solid #00ffe7;
+}
+
+.feed-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.feed-post {
+  background: #161b22;
+  border-left: 4px solid #00ffe7;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.feed-post h3 {
+  margin: 0;
+  color: #00ffe7;
+}
+
+.feed-post p {
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+.timestamp {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+#news-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    margin-top: 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+    color: #fff;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.news-card {
+    background: #0e1a2b;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px #00ffff55;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.news-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.news-card h3 {
+    font-size: 18px;
+    color: cyan;
+}
+
+.news-card p {
+    font-size: 14px;
+    color: #ccc;
+    margin: 10px 0;
+}
+
+.news-card a {
+    text-decoration: none;
+    background-color: #00ffff;
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#science-news {
+    padding: 40px 20px;
+    background: rgba(0, 0, 0, 0.6);
+    margin: 30px auto;
+    border-radius: 20px;
+    max-width: 1100px;
+    box-shadow: 0 0 20px cyan;
+}
+
+#news-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.news-card {
+    background-color: #111;
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    width: 300px;
+    box-shadow: 0 0 15px #00ffff33;
+    transition: transform 0.3s ease;
+}
+
+.news-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #00ffff99;
+}
+
+.news-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.news-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: cyan;
+}
+
+.news-card p {
+    font-size: 14px;
+    color: #ddd;
+}
+
+.news-card a {
+    color: #00ffff;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.news-card a:hover {
+    text-decoration: underline;
+}
+
+.top-nav {
+  background-color: #004d66;
+  padding: 10px 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+}
+
+.top-nav ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+.top-nav ul li {
+  margin: 0 20px;
+}
+
+.top-nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.top-nav ul li a:hover {
+  color: #00ffcc;
+}
+
+css
+/* Chatbot Styling */
+#chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #00ffe7;
+  color: black;
+  font-size: 24px;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 0 15px #00ffe7;
+}
+
+#chat-container {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  background: #0d1117;
+  border: 2px solid #00ffe7;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 999;
+  box-shadow: 0 0 25px #00ffe7aa;
+}
+
+.hidden {
+  display: none;
+}
+
+.chat-header {
+  background: #00ffe7;
+  color: black;
+  padding: 10px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-body {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+  font-size: 14px;
+  color: white;
+}
+
+.chat-input-area {
+  display: flex;
+  padding: 10px;
+  background: #111;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 10px;
+  background: #222;
+  border: none;
+  color: white;
+  border-radius: 8px 0 0 8px;
+}
+
+.chat-input-area button {
+  padding: 10px 15px;
+  background: #00ffe7;
+  border: none;
+  color: black;
+  font-weight: bold;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+}
+
+/* Messages */
+.bot-msg, .user-msg {
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+
+.bot-msg {
+  background: #1a1a2e;
+  align-self: flex-start;
+}
+
+.user-msg {
+  background: #00ffe7;
+  color: black;
+  align-self: flex-end;
+}
+
+body.lab-body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.lab-container {
+  max-width: 800px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+}
+
+.lab-title {
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  font-size: 2.5rem;
+  color: #00ffe5;
+  margin-bottom: 30px;
+}
+
+.experiment-form input,
+.experiment-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffffffdd;
+  font-size: 1rem;
+  color: #000;
+}
+
+.experiment-form textarea {
+  resize: vertical;
+}
+
+.experiment-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #00ffe5;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.experiment-form button:hover {
+  background-color: #00c2a8;
+}
+
+.divider {
+  border: 1px solid #00ffe555;
+  margin: 30px 0;
+}
+
+.experiment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.experiment-card {
+  background-color: rgba(0, 0, 0, 0.4);
+  border-left: 5px solid #00ffe5;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,255,229,0.2);
+}
+
+.experiment-card h3 {
+  margin: 0 0 10px;
+  color: #00ffe5;
+  font-size: 1.5rem;
+}
+
+.experiment-card p {
+  color: #ffffffbb;
+  margin: 0 0 10px;
+}
+
+.timestamp {
+  font-size: 0.9rem;
+  color: #aaaaaa;
+}
+
+
+
+
+

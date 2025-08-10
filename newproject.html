@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Start New Project | NEXUS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+ <div class="app-container"
+  id="appContainer">
+    <!-- Sidebar (Optional: You can reuse the same sidebar if needed) -->
+    <main class="dashboard-main project-form-main"> 
+      <h1 class="dashboard-heading">🚀 Start a New Project</h1>
+      <form class="project-form">
+        <label for="projectName">Project Name</label>
+        <input type="text" id="projectName" placeholder="e.g., Quantum Engine Alpha" required />
+
+        <label for="projectDesc">Project Description</label>
+        <textarea id="projectDesc" rows="4" placeholder="Describe your experiment or innovation..."></textarea>
+
+        <label for="projectType">Project Type</label>
+        <select id="projectType">
+          <option>AI</option>
+          <option>Robotics</option>
+          <option>Quantum Mechanics</option>
+          <option>Bio-Tech</option>
+          <option>Other</option>
+        </select>
+
+        <label for="status">Current Status</label>
+        <select id="status">
+          <option>Running</option>
+          <option>Completed</option>
+          <option>Pending</option>
+        </select>
+
+        <label for="fileUpload">Upload Files / Docs</label>
+        <input type="file" id="fileUpload" multiple />
+
+        <button type="submit" class="dashboard-btn">Create Project</button>
+      </form>
+    </main>
+  </div>
+  <script>
+  const form = document.querySelector('.project-form');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const projectName = document.getElementById('projectName').value.trim();
+    const projectDesc = document.getElementById('projectDesc').value.trim();
+    const projectType = document.getElementById('projectType').value;
+    const status = document.getElementById('status').value;
+
+    if (!projectName || !projectDesc) {
+      alert("Please fill out all required fields.");
+      return;
+    }
+
+    const newProject = {
+      id: Date.now(),
+      name: projectName,
+      desc: projectDesc,
+      type: projectType,
+      status: status
+    };
+
+    // Fetch existing projects
+    let projects = JSON.parse(localStorage.getItem('nexusProjects')) || [];
+
+    // Add new one
+    projects.push(newProject);
+
+    // Store back
+    localStorage.setItem('nexusProjects', JSON.stringify(projects));
+
+    alert("Project created successfully!");
+
+    // Redirect to dashboard
+    window.location.href = "dashboard.html";
+  });
+</script>
+  <!-- Particles + Script -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+  <script src="js/particle-config.js"></script>
+
+</body>
+</html>

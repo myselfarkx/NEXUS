@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recent Activity – NEXUS</title>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: #0d0d0d;
+      color: white;
+    }
+
+    #tsparticles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .main-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      text-align: center;
+      color: #00aaff;
+      font-size: 2.8em;
+      margin-bottom: 40px;
+    }
+
+    .activity-log ul {
+      list-style: none;
+      padding-left: 0;
+      font-size: 1.1em;
+    }
+
+    .activity-log li {
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 5px solid #00aaff;
+      border-radius: 8px;
+    }
+
+    .daily-challenges {
+      margin-top: 50px;
+    }
+
+    .daily-challenges h2 {
+      color: #ffaa00;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .challenge-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid #00aaff33;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .challenge-card:hover {
+      box-shadow: 0 0 15px #00aaff55;
+    }
+
+    .challenge-title {
+      font-size: 1.4em;
+      margin-bottom: 10px;
+      color: #00ddff;
+    }
+
+    .challenge-desc {
+      font-size: 1em;
+      margin-bottom: 10px;
+    }
+
+    .challenge-btn {
+      background: #00aaff;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .challenge-btn:hover {
+      background: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <div id="tsparticles"></div>
+
+  <div class="main-container">
+    <header>
+      <h1>Recent Activity</h1>
+    </header>
+
+    <section class="activity-log">
+      <ul>
+        <li>🧬 Uploaded experiment: “AI-controlled robotic arm” – 1 Aug</li>
+        <li>📷 Uploaded image: “Nano circuit design v3” – 31 July</li>
+        <li>📹 Uploaded video: “Introduction to Quantum Engine” – 30 July</li>
+        <li>🛠️ Started new project: “Smart Agriculture Pod” – 28 July</li>
+        <li>🔁 Updated lab report: “Biofusion Reactor v2” – 26 July</li>
+      </ul>
+    </section>
+
+    <section class="daily-challenges">
+      <h2>🚀 Daily Science Challenges</h2>
+
+      <div class="challenge-card">
+        <div class="challenge-title">Design a Mini Water Purification System</div>
+        <div class="challenge-desc">Use basic materials to build a small model that demonstrates water filtration and purification.</div>
+        <button class="challenge-btn" onclick="alert('Challenge Attempted!')">Attempt Challenge</button>
+      </div>
+
+      <div class="challenge-card">
+        <div class="challenge-title">Create a Basic Electric Motor</div>
+        <div class="challenge-desc">Use magnets, wire, and batteries to create a working model of a small motor.</div>
+        <button class="challenge-btn" onclick="alert('Challenge Attempted!')">Attempt Challenge</button>
+      </div>
+
+      <div class="challenge-card">
+        <div class="challenge-title">Build a Simple Weather Station</div>
+        <div class="challenge-desc">Track temperature, humidity, and wind speed using homemade instruments and record daily data.</div>
+        <button class="challenge-btn" onclick="alert('Challenge Attempted!')">Attempt Challenge</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    tsParticles.load("tsparticles", {
+      background: {
+        color: "#0d0d0d"
+      },
+      particles: {
+        number: {
+          value: 70
+        },
+        color: {
+          value: "#00aaff"
+        },
+        shape: {
+          type: "circle"
+        },
+        opacity: {
+          value: 0.5
+        },
+        size: {
+          value: 3
+        },
+        move: {
+          enable: true,
+          speed: 1.5
+        },
+        links: {
+          enable: true,
+          color: "#00aaff",
+          distance: 150
+        }
+      }
+    });
+  </script>
+</body>
+</html>

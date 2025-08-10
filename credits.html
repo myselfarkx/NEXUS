@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Credits</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f0ff;
+            --neon-pink: #05ff8a;
+            --dark-bg: #0d0d1e;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            /* Hide body's vertical scrollbar to ensure desktop-screen handles it */
+            overflow-y: hidden; 
+            min-height: 100vh;
+        }
+
+        .desktop-container {
+            display: flex;
+            width: 400%; /* Total width for 4 screens (4 * 100vw) */
+            height: 100vh; /* Ensure container takes full viewport height */
+            /* Allow native horizontal scrolling */
+            overflow-x: auto; 
+            /* Hide the container's vertical scrollbar if content inside desktop-screens scroll vertically */
+            overflow-y: hidden;
+            /* Optional: for snapping to screens */
+            scroll-snap-type: x mandatory; 
+            -webkit-overflow-scrolling: touch; /* For smoother scrolling on iOS */
+        }
+
+        .desktop-screen {
+            width: 100vw; /* Each screen takes full viewport width */
+            height: 100vh; /* *** KEY FIX: Force full viewport height *** */
+            padding: 40px;
+            box-sizing: border-box;
+            border-right: 2px dashed rgba(0, 240, 255, 0.3);
+            flex-shrink: 0; /* Prevent screens from shrinking */
+            scroll-snap-align: start; /* Optional: for snapping to screens */
+            /* Allow vertical scrolling within each screen */
+            overflow-y: auto; 
+            -webkit-overflow-scrolling: touch; /* For smoother scrolling on iOS within screens */
+        }
+
+        h1, h2 {
+            color: var(--neon-pink);
+            text-shadow: 0 0 8px var(--neon-pink);
+            border-bottom: 1px solid rgba(0, 60, 255, 0.5);
+            padding-bottom: 10px;
+        }
+
+        .info-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            width: 90%; /* Adjusted for better spacing */
+            box-sizing: border-box;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border: 1px solid var(--neon-blue);
+        }
+
+        th, td {
+            border: 1px solid rgba(140, 0, 255, 0.5);
+            padding: 12px;
+            text-align: left;
+            vertical-align: top; /* Align table content to the top */
+        }
+
+        th {
+            background-color: rgba(0, 240, 255, 0.2);
+            color: var(--neon-pink);
+        }
+        
+        /* Specific styling for the list items within table cells */
+        td ul {
+            margin: 0;
+            padding-left: 20px;
+            list-style: none; /* Remove default bullet */
+        }
+
+        td ul li {
+            margin-bottom: 5px;
+            position: relative;
+        }
+        
+        td ul li:before {
+            content: '•'; /* Custom bullet point */
+            color: var(--neon-blue);
+            position: absolute;
+            left: -15px;
+            top: 0;
+        }
+
+        .contact-list {
+            list-style: none;
+            padding: 0;
+        }
+        .contact-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .contact-list li::before {
+            content: ''; /* Remove default list style */
+        }
+        .contact-list li .icon {
+            margin-right: 10px;
+            font-size: 1.2em; /* Adjust icon size */
+            color: var(--neon-pink);
+        }
+        .contact-list li a {
+            color: var(--neon-blue);
+            text-decoration: none;
+        }
+        .contact-list li a:hover {
+            text-decoration: underline;
+            color: var(--neon-pink);
+        }
+
+
+        .back-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--neon-blue);
+            color: black;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 25px;
+            font-weight: bold;
+            box-shadow: 0 0 12px var(--neon-blue);
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        /* PC Monitor Frame Effect */
+        .monitor-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+            box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.3);
+            border: 15px solid #111;
+            border-radius: 10px;
+        }
+
+        /* Scroll hint */
+        .scroll-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--neon-blue);
+            animation: pulse 2s infinite;
+            z-index: 101; /* Above other elements */
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Scrollbar styling for a futuristic look */
+        /* Note: Custom scrollbar styles work primarily on WebKit browsers (Chrome, Safari, Edge) */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(89, 0, 255, 0.7);
+            border-radius: 5px;
+            border: 2px solid rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: var(--neon-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="monitor-frame"></div>
+    <div class="desktop-container">
+        <!-- Screen 0: Contact Us (New) -->
+        <div class="desktop-screen">
+            <div class="info-panel">
+                <h1>📡 Contact Directory – N.E.X.U.S. Science Platform</h1>
+                <table>
+                    <tr><th>Name / Role</th><th>Email Address</th><th>Notes</th></tr>
+                    <tr>
+                        <td><strong>Irin Saha</strong><br><em>Co-Architect, AI Designer</em></td>
+                        <td><a href="mailto:irinsaha1998@gmail.com" style="color:var(--neon-blue); text-decoration:none;">irinsaha1998@gmail.com</a></td>
+                        <td>Primary coordinator, AI chatbot co-creator, vision & direction</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mrinal Marik</strong><br><em>Team Leader, UI/UX Head</em></td>
+                        <td><a href="mailto:mrinalmarik03@gmail.com" style="color:var(--neon-blue); text-decoration:none;">mrinalmarik03@gmail.com</a></td>
+                        <td>Core leader of NEXUS, visual designer, creative flow architect</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aditya Roy</strong><br><em>Research Head, Developer</em></td>
+                        <td><a href="mailto:roy.adiya2009@gmail.com" style="color:var(--neon-blue); text-decoration:none;">roy.adiya2009@gmail.com</a></td>
+                        <td>Innovation driver, backend logic, coder and science strategist</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arka Chakraborty</strong><br><em>Support Developer & All-Rounder</em></td>
+                        <td>[Not provided]</td>
+                        <td>Key developer, versatile contributor, helped with AI logic and systems</td>
+                    </tr>
+                    <tr>
+                        <td><strong>East Point School</strong><br><em>Institutional Support</em></td>
+                        <td><a href="mailto:eastpointschool.cbse@gmail.com" style="color:var(--neon-blue); text-decoration:none;">eastpointschool.cbse@gmail.com</a></td>
+                        <td>Official school email, mentor guidance, academic infrastructure</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-panel">
+                <h2>🌐 You Can Contact Us Through:</h2>
+                <ul class="contact-list">
+                    <li><span class="icon">📧</span> <strong>Email:</strong> (see table above)</li>
+                    <li><span class="icon">🖥️</span> <strong>NEXUS Website (Coming Soon):</strong> with contact form & chatbot</li>
+                    <li><span class="icon">💬</span> <strong>AI Chatbot on Dashboard:</strong> Available 24/7 for questions and feedback</li>
+                    <li><span class="icon">🧪</span> <strong>Science Expo Events:</strong> Live connections with the N.E.X.U.S. team</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Screen 1: Project Overview & Mentors -->
+        <div class="desktop-screen">
+            <div class="info-panel">
+                <h1>🧬 N.E.X.U.S. (Next Evolution of Xperiments, Understanding, and Science)</h1>
+                <p>A futuristic science platform built by passionate students of East Point School, blending advanced innovation, AI, and collaborative research with real-world applicability for learners from basic to professional levels.</p>
+            </div>
+
+            <div class="info-panel">
+                <h2>🧑‍🏫 Mentors & Teachers-in-Charge</h2>
+                <table>
+                    <tr><th>Name</th><th>Designation</th><th>Contribution</th></tr>
+                    <tr>
+                        <td><strong>Mr. Kaustav Sengupta</strong></td>
+                        <td>Senior Science Teacher, Mentor-in-Chief</td>
+                        <td>
+                            <ul>
+                                <li>🎯 Academic strategy advisor</li>
+                                <li>🧠 Helps in aligning curriculum with platform</li>
+                                <li>🌐 Guides scientific thinking</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mr. Supriyo Das</strong></td>
+                        <td>Co-Mentor, Communication & Outreach Coordinator</td>
+                        <td>
+                            <ul>
+                                <li>📡 Responsible for outreach strategy</li>
+                                <li>🗣️ Guides content clarity & interaction</li>
+                                <li>🧩 Supports tech integration vision</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-panel">
+                <h2>👥 Core Creators & Ownership Roles</h2>
+                <table>
+                    <tr><th>Name</th><th>Role(s)</th><th>Description & Contribution</th></tr>
+                    <tr>
+                        <td><strong>Mrinal Marik</strong> *(Leader)*</td>
+                        <td>
+                            <ul>
+                                <li>🔹 Visionary Leader</li>
+                                <li>🔹 UI/UX Director</li>
+                                <li>🔹 Art & Expression Head</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>🎨 Designed the visual experience</li>
+                                <li>🧭 Heads overall coordination</li>
+                                <li>🎬 Ensures artistic and logical balance</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Irin Saha</strong></td>
+                        <td>
+                            <ul>
+                                <li>🔹 Co-Architect of NEXUS</li>
+                                <li>🔹 Nexy AI Designer</li>
+                                <li>🔹 Creative Writer & Content Head</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>🧠 Ideator of Nexy AI (Doubt-solving chatbot)</li>
+                                <li>📚 Structured platform purpose & science blend</li>
+                                <li>💡 Handles storytelling & community emotion</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Screen 2: Core Creators (continued), Nexy AI, Technical Stack -->
+        <div class="desktop-screen">
+             <div class="info-panel">
+                <h2>👥 Core Creators & Ownership Roles (cont.)</h2>
+                <table>
+                    <tr><th>Name</th><th>Role(s)</th><th>Description & Contribution</th></tr>
+                    <tr>
+                        <td><strong>Arka Chakraborty</strong></td>
+                        <td>
+                            <ul>
+                                <li>🔹 Backend Coder</li>
+                                <li>🔹 AI Integrator</li>
+                                <li>🔹 VS Code Implementation Lead</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>💻 Co-created Nexy AI with Irin</li>
+                                <li>🧩 Developed Flask server logic</li>
+                                <li>🧰 Built science project modules, chatbot feed, & database</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aditya Roy</strong></td>
+                        <td>
+                            <ul>
+                                <li>🔹 Developer</li>
+                                <li>🔹 Innovation Head</li>
+                                <li>🔹 Research & Strategy</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>🧪 Worked on code logic & layout</li>
+                                <li>⚙️ Supports tech innovation integration</li>
+                                <li>🔍 Research contributor in advanced topics (AI, quantum)</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-panel">
+                <h2>🤖 Nexy AI – Doubt Clearance Bot</h2>
+                <table>
+                    <tr><th>Aspect</th><th>Detail</th></tr>
+                    <tr><td>🧠 Created By</td><td><strong>Irin Saha</strong> and <strong>Arka Chakraborty</strong></td></tr>
+                    <tr><td>💬 Purpose</td><td>To answer queries about science topics, platform usage, researchers, events, and NEXUS projects</td></tr>
+                    <tr><td>⚙️ Tech Used</td><td>Python (Flask), HTML, OpenAI API (or alternative), JS</td></tr>
+                    <tr><td>📚 Data Source</td><td>Uploaded custom datasets, science archives, and project details</td></tr>
+                </table>
+            </div>
+
+            <div class="info-panel">
+                <h2>🔧 Technologies & Tools Used</h2>
+                <table>
+                    <tr><th>Domain</th><th>Tools & Frameworks</th></tr>
+                    <tr><td><strong>Frontend</strong></td><td>HTML, CSS (Orbitron Theme), JavaScript, tsParticles</td></tr>
+                    <tr><td><strong>Backend</strong></td><td>Flask (Python), Firebase (for some modules)</td></tr>
+                    <tr><td><strong>AI Integration</strong></td><td>OpenAI / Free APIs, Custom Q&A Feed</td></tr>
+                    <tr><td><strong>UI Design</strong></td><td>Orbitron Fonts, Shadow & Glow UI, Grid-based dashboard</td></tr>
+                    <tr><td><strong>Project Hosting</strong></td><td>Local & future cloud deployment planned</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Screen 3: Core Modules & Social Impact -->
+        <div class="desktop-screen">
+            <div class="info-panel">
+                <h2>🧪 Modules / Sections in Platform</h2>
+                <table>
+                    <tr><th>Section</th><th>Description</th></tr>
+                    <tr><td>🔬 <strong>Science Feed</strong></td><td>Dynamic science news updates with visual cards</td></tr>
+                    <tr><td>🧠 <strong>Nexy AI</strong></td><td>Interactive chatbot for clearing doubts</td></tr>
+                    <tr><td>🏆 <strong>Achievements & Leaderboards</strong></td><td>Motivation through gamified ranks</td></tr>
+                    <tr><td>📁 <strong>Upload Your Project</strong></td><td>Students can share research or science ideas</td></tr>
+                    <tr><td>🎯 <strong>Quiz Arena</strong></td><td>MCQ quizzes, topic-wise assessments, and scoring</td></tr>
+                    <tr><td>🧩 <strong>Dashboard System</strong></td><td>Personalized student dashboard with features</td></tr>
+                    <tr><td>🗃️ <strong>Project Library</strong></td><td>Store and showcase submitted projects</td></tr>
+                </table>
+            </div>
+
+            <div class="info-panel">
+                <h2>🌍 Vision & Social Impact</h2>
+                <table>
+                    <tr><th>Aspect</th><th>Description</th></tr>
+                    <tr><td>🌱 <strong>Inclusivity</strong></td><td>Free access for students of all levels & backgrounds</td></tr>
+                    <tr><td>🧬 <strong>Skill-Building</strong></td><td>Encourages coding, science reasoning, and innovation</td></tr>
+                    <tr><td>🧠 <strong>Scientific Temper</strong></td><td>Inspires research, projects, and real-world curiosity</td></tr>
+                    <tr><td>🤝 <strong>Community</strong></td><td>Connects science minds to grow together</td>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-hint">← Scroll Horizontally or Vertically within sections →</div>
+    <a href="index.html" class="back-button">← Back to NEXUS</a>
+
+    <script>
+        const container = document.querySelector('.desktop-container');
+        
+        // On load, scroll to the second screen (index 1) to make contact screen left accessible
+        // This ensures the user starts on the "Project Overview" screen.
+        window.addEventListener('load', () => {
+            // Give a slight delay to ensure layout is rendered before scrolling
+            setTimeout(() => {
+                // Scroll to the second screen (index 1), which is 100vw from the left
+                // This means the initial view will be the "Project Overview" screen.
+                container.scrollLeft = window.innerWidth; 
+            }, 100); 
+        });
+
+        // The browser's native horizontal and vertical scrolling for `overflow-x: auto;`
+        // and `overflow-y: auto;` are being leveraged. No custom JS is needed for
+        // mouse wheel or keyboard arrow key functionality in this setup for standard behavior.
+
+    </script>
+</body>
+</html>
+```

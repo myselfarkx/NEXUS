@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS | Front Page</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <style>
+    /* Help Modal Specific Styles */
+    .help-modal-overlay {
+      display: none; /* Hidden by default */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85); /* Darker semi-transparent overlay */
+      z-index: 10001; /* Higher than other fixed elements */
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(8px); /* Stronger blur effect */
+    }
+
+    .help-modal-content {
+      background: rgba(13, 13, 30, 0.98); /* Dark background for content */
+      border: 1px solid #00f0ff; /* Neon blue border */
+      box-shadow: 0 0 35px #00f0ff; /* Intense neon glow */
+      border-radius: 15px;
+      padding: 30px;
+      width: 90%;
+      max-width: 800px; /* Wider for better readability of text */
+      height: 90%; /* Fixed height for consistent look */
+      overflow-y: auto; /* Scrollable content */
+      position: relative;
+      font-family: 'Orbitron', sans-serif;
+      color: #e0ffff; /* Light cyan text for general content */
+      box-sizing: border-box; /* Include padding in width/height */
+    }
+
+    .help-modal-content h1, .help-modal-content h2, .help-modal-content h3, .help-modal-content h4 {
+      color: #ff00ff; /* Neon pink for headings */
+      text-shadow: 0 0 10px #ff00ff;
+      border-bottom: 1px solid rgba(255, 0, 255, 0.4);
+      padding-bottom: 8px;
+      margin-top: 25px;
+      margin-bottom: 15px;
+    }
+
+    .help-modal-content h2 { font-size: 1.8em; }
+    .help-modal-content h3 { font-size: 1.4em; }
+    .help-modal-content h4 { font-size: 1.1em; }
+    .help-modal-content p { line-height: 1.6; margin-bottom: 10px; }
+
+    .help-modal-content ul {
+      list-style: none; /* Remove default bullets */
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+    .help-modal-content ul li {
+      margin-bottom: 8px;
+      position: relative;
+      color: #00f0ff; /* Neon blue for list items */
+    }
+    .help-modal-content ul li:before {
+      content: '•'; /* Custom bullet point */
+      color: #ff00ff; /* Neon pink for bullet */
+      position: absolute;
+      left: -15px;
+      top: 0;
+      font-size: 1.2em;
+    }
+
+    .help-modal-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      margin-bottom: 20px;
+    }
+    .help-modal-content th, .help-modal-content td {
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+      color: #e0ffff;
+    }
+    .help-modal-content th {
+      background-color: rgba(0, 240, 255, 0.1);
+      color: #ff00ff;
+      font-weight: normal;
+    }
+    .help-modal-content strong { color: #00ffff; } /* Brighter for strong tags */
+
+    .help-modal-content a {
+      color: #00ffff; /* Brighter neon blue for links */
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .help-modal-content a:hover {
+      color: #ff00ff; /* Change to neon pink on hover */
+      text-decoration: underline;
+    }
+
+    .help-modal-close-btn {
+      position: sticky; /* Make it sticky to the top right */
+      top: 10px; /* Distance from top of modal */
+      left: calc(100% - 30px); /* Pushes it to the right */
+      background: none;
+      border: none;
+      font-size: 2.2em;
+      color: #ff00ff;
+      cursor: pointer;
+      text-shadow: 0 0 10px #ff00ff;
+      z-index: 10002; /* Ensures it's above content */
+      transition: color 0.2s, text-shadow 0.2s;
+      outline: none; /* Remove outline on focus */
+    }
+    .help-modal-close-btn:hover {
+      color: #00f0ff;
+      text-shadow: 0 0 15px #00f0ff;
+    }
+    /* Custom Scrollbar for help-modal-content */
+    .help-modal-content::-webkit-scrollbar {
+        width: 10px;
+    }
+    .help-modal-content::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 5px;
+    }
+    .help-modal-content::-webkit-scrollbar-thumb {
+        background-color: rgba(0, 240, 255, 0.7);
+        border-radius: 5px;
+        border: 2px solid rgba(0, 0, 0, 0.5);
+        box-shadow: 0 0 5px #00f0ff;
+    }
+    .help-modal-content::-webkit-scrollbar-thumb:hover {
+        background-color: #00ffff;
+    }
+  </style>
+</head>
+<body class="home-page">
+
+<div id="tsparticles"></div>
+
+<div class="home-wrapper">
+  <header class="logo-area">
+    <h1 class="nexus-logo">NEXUS</h1>
+    <p class="full-form">Next Evolution of Xperiments, Understanding, and Science</p>
+  </header>
+
+  <main class="main-content">
+    <h2 class="welcome-text">Welcome to NEXUS</h2>
+    <div class="buttons">
+      <a href="login.html" class="btn">Login</a>
+      <a href="register.html" class="btn">Sign Up / Register</a>
+    </div>
+  </main>
+</div>
+
+<!-- Particle JS -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+<script src="js/particle-config.js"></script>
+
+<!-- Floating Help Button -->
+<div class="floating-btn help-btn" title="Contact or Help?" id="openHelpModal">+</div>
+
+<!-- Ask Nexy AI Chatbot Button (Original) -->
+<button id="ask-nexy-btn" style="
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #6f00ff;
+  color: black;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 20px;
+  font-weight: bold;
+  box-shadow: 0 0 12px #00f0ff;
+  cursor: pointer;
+  z-index: 9999;
+">
+  💬 Ask Nexy
+</button>
+
+<!-- New Credits Button (Bottom Left) -->
+<a href="credits.html" id="credits-btn" style="
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  background: #00ff9d;
+  color: black;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 20px;
+  font-weight: bold;
+  box-shadow: 0 0 12px #00ff95;
+  cursor: pointer;
+  z-index: 9999;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+">
+  🎊 Credits
+</a>
+
+<!-- Help Modal Overlay -->
+<div id="helpModalOverlay" class="help-modal-overlay">
+  <div class="help-modal-content">
+    <button class="help-modal-close-btn" id="closeHelpModal">&times;</button>
+    <h2>🔧 NEXUS | Help & User Guide</h2>
+
+    <h3>👋 What is NEXUS?</h3>
+    <p>NEXUS stands for Next Evolution of Xperiments, Understanding, and Science. It is a futuristic science platform developed by students for students. It brings together learning, research, project creation, news, quizzes, and AI support into one central digital hub.</p>
+
+    <h3>🛠️ How to Use the Platform</h3>
+    <h4>🔐 1. Login / Sign-Up</h4>
+    <p>Users must first register or log in using their name, email, and class.</p>
+    <p>After signing in, you’ll be redirected to the Dashboard.</p>
+
+    <h4>🧠 2. Dashboard Overview</h4>
+    <p>The dashboard shows your:</p>
+    <ul>
+      <li>Welcome message</li>
+      <li>Ongoing projects with progress bars</li>
+      <li>Total number of projects, experiments, and AI models</li>
+      <li>Quick stats and achievements</li>
+    </ul>
+
+    <h4>🔬 3. Start a New Project</h4>
+    <p>Click “Start New Project” from the top menu.</p>
+    <p>Add project name, type (AI, Bio, Physics, etc.), description, and track its status.</p>
+
+    <h4>🧪 4. Study Room</h4>
+    <p>Focus-based study timer with subject selectors.</p>
+    <p>Choose a subject and start the timer to improve concentration.</p>
+    <p>Progress bar helps you track your focus and time spent per subject.</p>
+
+    <h4>🤖 5. AI Chatbot – Nexy</h4>
+    <p>Accessible from the bottom-right corner.</p>
+    <p>Ask questions related to:</p>
+    <ul>
+      <li>Science topics (AI, Quantum Physics, Biology, etc.)</li>
+      <li>How to use NEXUS</li>
+      <li>Project guidance or researcher info</li>
+    </ul>
+    <p>Nexy responds with helpful answers or links.</p>
+
+    <h4>📰 6. Science Feed</h4>
+    <p>Stay updated with the latest innovations and discoveries.</p>
+    <p>Articles include verified external links and brief summaries.</p>
+
+    <h4>🧪 7. Experiments Section</h4>
+    <p>Track your individual or team experiments.</p>
+    <p>Upload results, enter notes, and record progress.</p>
+
+    <h4>🧠 8. Quiz Section</h4>
+    <p>Choose between Junior (Class 6–8) or Senior (Class 9–12) levels.</p>
+    <p>Fill the form to register; responses are sent to the creators.</p>
+
+    <h3>📩 Contact & Support</h3>
+    <p>If you need help, suggestions, or face any technical issues:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name / Role</th>
+          <th>Email Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Irin Saha</td>
+          <td><a href="mailto:irinsaha1998@gmail.com">irinsaha1998@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td>Mrinal Marik</td>
+          <td><a href="mailto:mrinalmarik03@gmail.com">mrinalmarik03@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td>Aditya Roy</td>
+          <td><a href="mailto:roy.adiya2009@gmail.com">roy.adiya2009@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td>School Email</td>
+          <td>(Add East Point School's official email here)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>You can also contact us via our verified communication channels (email, GitHub, or official website).</p>
+
+    <h3>⚠️ Important Notes</h3>
+    <ul>
+      <li>Don’t share login credentials with anyone.</li>
+      <li>For quiz or study data, always check your email for confirmation.</li>
+      <li>Platform is regularly updated—keep checking the feed.</li>
+      <li>For technical bugs, reach out directly to the developer team.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Script to open Nexy AI (Zapier) in new window -->
+<script>
+  document.getElementById("ask-nexy-btn").addEventListener("click", function () {
+    window.open("https://i-am-nexy-the-ai-guide-of-the.zapier.app/", "_blank");
+  });
+
+  // Help Modal JavaScript
+  const openHelpModalBtn = document.getElementById('openHelpModal');
+  const helpModalOverlay = document.getElementById('helpModalOverlay');
+  const closeHelpModalBtn = document.getElementById('closeHelpModal');
+
+  openHelpModalBtn.addEventListener('click', () => {
+    helpModalOverlay.style.display = 'flex'; // Show the modal
+  });
+
+  closeHelpModalBtn.addEventListener('click', () => {
+    helpModalOverlay.style.display = 'none'; // Hide the modal
+  });
+
+  // Close modal if clicking outside the content
+  helpModalOverlay.addEventListener('click', (event) => {
+    if (event.target === helpModalOverlay) {
+      helpModalOverlay.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
+```
